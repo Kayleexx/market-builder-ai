@@ -1,70 +1,69 @@
-# Market Builder AI (MVP)
+# Market Builder AI
 
 > Turn natural language trading strategies into executable scripts.
 
 ## 🚀 Features
 
-- Accepts user-written trading strategy (e.g., "Buy if RSI < 30").
-- Parses strategy using OpenAI or Claude.
-- Generates TypeScript scripts using mocked Solana functions.
-- Optionally saves scripts to file.
-- Includes a built-in RSI/EMA strategy runner for testing.
+- **Natural Language Processing**: Accepts user-written trading strategies (e.g., "Buy if RSI < 30")
+- **AI-Powered Parsing**: Uses OpenAI or Claude to parse and understand strategies
+- **Code Generation**: Generates TypeScript scripts using mocked Solana functions
+- **File Management**: Optionally saves generated scripts to file
+- **Built-in Testing**: Includes RSI/EMA strategy runner for testing
 
-## 🛠 Setup
+## 🛠️ Setup
 
-1. Clone repo:
-   ```bash
-   git clone https://github.com/Kayleexx/market-builder-ai
-   cd market-builder-ai
-````
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Kayleexx/market-builder-ai
+cd market-builder-ai
+```
 
-2. Install deps:
+### 2. Install Dependencies
+```bash
+npm install
+```
 
-   ```bash
-   npm install
-   ```
+### 3. Configure Environment
+Create a `.env` file in the root directory:
+```env
+OPENAI_API_KEY=your_api_key_here
+```
 
-3. Add your `.env`:
+### 4. Run the CLI
+```bash
+npx tsx src/cli/index.ts
+```
 
-   ```env
-   OPENAI_API_KEY=your_key
-   ```
+## 🧠 Usage Example
 
-4. Run CLI:
-
-   ```bash
-   npx tsx src/cli/index.ts
-   ```
-
-## 🧠 Example Strategy Input
-
+### Strategy Input
 ```
 Buy when RSI is below 30 and EMA-9 crosses above EMA-21
 ```
 
-### ➡️ Output Script
-
-```ts
+### Generated Output Script
+```typescript
 if (getRSI(url) < 30 && getEMA(url, 9) > getEMA(url, 21)) {
   buyToken(url);
 }
 ```
 
-## 🧪 Built-in Strategy
+## 🧪 Built-in Strategy Testing
 
-Choose “Run built-in RSI/EMA strategy” and provide:
+To test the built-in RSI/EMA strategy:
 
-* Pair: `BTC/USDT`
-* Timeframe: `1h`
+1. Choose "Run built-in RSI/EMA strategy" from the CLI menu
+2. Provide the following parameters:
+   - **Trading Pair**: `BTC/USDT`
+   - **Timeframe**: `1h`
 
-## 📁 Folder Structure
+## 📁 Project Structure
 
 ```
 src/
-├── agent/               # AI parsing + script generation
-├── cli/                 # Inquirer-based CLI
+├── agent/               # AI parsing and script generation
+├── cli/                 # Inquirer-based command line interface
 ├── trading/             # Mock Solana trading functions
-├── examples/            # Generated scripts
+└── examples/            # Generated strategy scripts
 ```
-
 
